@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Nurse 3D | ممرضة الأسنان</title>
+<meta name="claude:search" content="An interactive 3D dental clinic explaining what a dental nurse does, step by step from opening the clinic to the end of the shift. Viewers rotate and zoom the clinic, step through or auto-play the stages, and switch between Arabic, English, Hindi, Filipino and Bengali. Teal and gold styling with an animated nurse, dental chair, lamp and tool tray. An educational explainer or training walkthrough.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/600-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
+<style>
+:root{--gold:#e4c785;--gold2:#c9a04f;--navy:#06283d;--teal:#14938f}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b3346;font-family:Cairo,'Noto Sans Devanagari','Noto Sans Bengali',sans-serif;color:#fff}
+html[lang=hi] body{font-family:'Noto Sans Devanagari',Cairo,sans-serif}
+html[lang=bn] body{font-family:'Noto Sans Bengali',Cairo,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vign{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 40% 45%,transparent 55%,rgba(3,26,40,.45) 100%)}
+/* top bar */
+.langs{position:fixed;top:18px;left:18px;z-index:6;direction:rtl;font-family:Cairo,sans-serif}
+.lbtn{display:flex;align-items:center;gap:10px;font:700 16px Cairo,sans-serif;color:var(--navy);background:linear-gradient(145deg,#f3d58f,#c9a04f);border:none;border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.lbtn .gl{font-size:18px}.lbtn .ar{transition:transform .25s}.langs.open .lbtn .ar{transform:rotate(180deg)}
+.lmenu{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;background:rgba(6,40,61,.96);border:1.5px solid rgba(228,199,133,.55);border-radius:18px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:none}
+.langs.open .lmenu{display:block;animation:fi .25s both}
+.lmenu .lt{font-size:13px;color:var(--gold);padding:4px 12px 8px;font-weight:700}
+.lmenu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;font:700 16px Cairo,sans-serif;color:#fff;background:none;border:none;border-radius:12px;padding:10px 12px;cursor:pointer;text-align:right}
+.lmenu button:hover{background:rgba(255,255,255,.08)}
+.lmenu button.on{background:rgba(228,199,133,.18);color:#f3d58f}
+.lmenu .nat{font:500 13px 'Noto Sans Devanagari','Noto Sans Bengali',Cairo,sans-serif;color:rgba(255,255,255,.6);direction:ltr}
+
+.logo{position:fixed;top:14px;right:16px;width:128px;height:128px;border-radius:22px;background:#f7f7f7;border:3px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;z-index:5}
+.logo img{width:114px;height:114px;object-fit:contain}
+/* panel */
+.panel{position:fixed;z-index:4;right:22px;top:160px;width:min(560px,44vw);max-height:calc(100% - 250px);overflow:auto;border-radius:28px;padding:26px 26px 20px;
+ background:linear-gradient(160deg,rgba(18,70,92,.9),rgba(6,40,61,.93));border:1.5px solid rgba(255,255,255,.18);box-shadow:0 26px 60px rgba(0,0,0,.35)}
+html[dir=ltr] .panel{right:22px}
+.hdr{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.num{flex:none;width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#f3d58f,#c9a04f);color:var(--navy);font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.num.hide{display:none}
+.kick{font-size:15px;color:#f3d58f;font-weight:700;letter-spacing:.3px}
+.ttl{font-size:30px;font-weight:800;line-height:1.25}
+.sub{display:inline-block;font-weight:800;font-size:19px;color:var(--navy);background:linear-gradient(145deg,#f3d58f,#c9a04f);padding:6px 18px;border-radius:14px;margin-bottom:14px}
+.item{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:700;line-height:1.45;padding:11px 14px;margin-bottom:10px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(14px);animation:iin .55s cubic-bezier(.2,.8,.2,1) forwards}
+.item .ck{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#f3d58f,#c9a04f);display:flex;align-items:center;justify-content:center}
+.item.hl{background:rgba(228,199,133,.16);border-color:rgba(228,199,133,.45)}
+@keyframes iin{to{opacity:1;transform:none}}
+.hero{text-align:center;padding:10px 6px}
+.hero .big{font-size:52px;font-weight:800;line-height:1.2;text-shadow:0 6px 20px rgba(0,0,0,.35)}
+.hero .en{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;letter-spacing:6px;color:var(--gold);margin-top:6px}
+.hero .line{height:2px;width:60%;margin:16px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero .s{font-size:21px;font-weight:700;color:#d8f3f2}
+.fadein{animation:fi .6s both}@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* controls */
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:14px;direction:ltr}
+.ctrl button{font:700 15px inherit;font-family:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 14px;cursor:pointer}
+.ctrl button.pri{background:linear-gradient(145deg,#f3d58f,#c9a04f);color:var(--navy);border:none}
+.ctrl .dots{flex:1;display:flex;gap:6px;justify-content:center}
+.ctrl .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;transition:.3s}
+.ctrl .dots i.on{background:var(--gold);transform:scale(1.35)}
+.bar{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--gold)}
+.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;font-size:13px;color:rgba(255,255,255,.85);background:rgba(6,40,61,.55);padding:5px 14px;border-radius:999px;z-index:3;pointer-events:none;transition:opacity 1s}
+/* signature */
+.sig{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 30px 10px;border-radius:999px;z-index:5;white-space:nowrap;direction:ltr;
+ background:linear-gradient(90deg,rgba(6,40,61,.86),rgba(10,60,80,.92),rgba(6,40,61,.86));border:1.5px solid rgba(228,199,133,.75);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sig .by{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;letter-spacing:5px;color:var(--gold)}
+.sig .rule{width:30px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold))}.sig .rule.r{background:linear-gradient(90deg,var(--gold),transparent)}
+.sig .dia{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.sig .name{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:27px;letter-spacing:.5px;background:linear-gradient(180deg,#fff3cf 0%,#e8c77e 55%,#b98d3e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b3346;z-index:9;font:700 20px Cairo,sans-serif;color:var(--gold);transition:opacity .8s}
+/* phone */
+@media (max-width:820px), (orientation:portrait){
+ .logo{width:78px;height:78px;border-radius:16px;top:10px;right:10px;border-width:2px}.logo img{width:68px;height:68px}
+ .langs{top:14px;left:10px}.lbtn{font-size:14px;padding:8px 14px}.lmenu{min-width:210px}
+ .panel{left:10px;right:10px !important;width:auto;top:auto;bottom:62px;max-height:46%;padding:16px 16px 12px;border-radius:22px}
+ .hdr{gap:12px;margin-bottom:12px}.num{width:44px;height:44px;font-size:22px}.ttl{font-size:21px}.kick{font-size:12px}
+ .item{font-size:15px;padding:8px 10px;margin-bottom:7px;gap:10px}.item .ck{width:26px;height:26px}.sub{font-size:15px}
+ .hero .big{font-size:34px}.hero .en{font-size:16px;letter-spacing:4px}.hero .s{font-size:15px}
+ .ctrl{margin-top:10px}.ctrl button{font-size:13px;padding:7px 10px}
+ .sig{bottom:12px;padding:5px 18px 7px;gap:9px}.sig .name{font-size:19px}.sig .by{font-size:11px;letter-spacing:3px}.sig .rule{width:16px}
+ .hint{display:none}
+ .ctrl .lbl{display:none}.ctrl button{min-width:40px;font-size:18px}#play{font-size:13px}
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="vign"></div>
+<div class="loading" id="loading">…</div>
+<div class="langs" id="langs"></div>
+<div class="logo"><img alt="Ministry of Health – State of Kuwait" src="data:image/jpeg;base64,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+aV1Yy6TreoaPNE0bWVzJbBWGDtVsA/SvMxVGNG0qasff8F1413Vw1bW6T1JfhP+xp/wtbwlc+Ibbxa2nRx3clusPkB8BT1zmr/xC/YmX4deH49bu/F7X8PmBGhEATOT65r6j/Y7/wCSKXv/AGE5/wCYrd/aY/5JOuf+fhP/AEIV2qb9jzdbHwucxVGrWVPSzdj5G0nw/pnhnw81rp1sqKkRywHzNgdzX0F8JvhBrOvfDrR9autfFnYXkIlFosIZmU/7XUGvFfKurm6trGyi864uJkjWLuwJAb9M198eGtJh0Lwlp+j24CxWsCxqB9K8/B0Y17yqq583kMql51b76GH4a+GXhLwxiSysPPnBz5123msp9i3SuwCgdOKWivXjFRVke+23qwooopiCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBDyK+QP2n/hhPpPiA/EbRrWSW0uQseoJGM+URwrBR685NfYFVr6xtNR0+ayvreOe3mUpJHIMhgeoIrOpTVSPKzty/HVMFXjXp7r8T59/Y4dZfghdujBlOpzkEd+RW9+04yp8I1Z2CgTpkn/eFa2g+ANS+FCXUfw/s0vtGuJ3uW0lmCurucna54C+gqfVfBus/EwQp43tE0/SI3D/ANlqwZ2IOclxwR7UlT/d8hy5hP63OpLbmv8AieR/s/fDy61zxUvjnVbYpYWDFbEOMeY+MFvdcHivqsDAqvY2Nnpunw2Nhbpb28KhI4o1wqgdgKs06VNU4qKOXDYeNCmqcQooorQ3CiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACqerXF5aaHdXOn2purqOMtFACAZG7Dmrlcr8R/Fo8D/DLV/E4gMz2du0qx7S24j2FAHLeBPHXxC17xiNK8UeCm0a28qRzM0yMQQflG0HPIr1MdK+IfhP8WNHb9pTWPEOteNoJ49QsfMilmV0hjbaPkAYDoeD9KZ4x+M/xL8E+NX1vwz8QNF8YR3UhY6HEkjiCIHll7DA65NAH3DSFlHUgV83y/taeFdA8M6LN4lmgfUr2NpbiOz5S3Axw3oea8h8W/E/xP4q0W/+Itl8YoNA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"></div>
+<div class="panel" id="panel"><div id="content"></div>
+ <div class="ctrl"><button id="prev">‹</button><div class="dots" id="dots"></div><button id="play" class="pri"></button><button id="next">›</button></div>
+ <div class="bar"><b id="bar"></b></div>
+</div>
+<div class="hint" id="hint"></div>
+<div class="sig"><span class="by">BY</span><span class="rule"></span><span class="dia"></span><span class="name">Dr. Hadi B.O Alshmmari</span><span class="dia"></span><span class="rule r"></span></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ======================= TEXT (5 languages) ======================= */
+const T = {
+ ar:{dir:'rtl',name:'العربية',digits:'٠١٢٣٤٥٦٧٨٩',
+  ui:{next:'التالي',prev:'السابق',play:'▶ تشغيل',pause:'❚❚ إيقاف',drag:'اسحب لتدوير العيادة • قرّب بإصبعين'},
+  intro:{kick:'عرض تعريفي تفاعلي',big:'ممرضة الأسنان',s:'دورها ومهامها اليومية داخل عيادة الأسنان'},
+  role:{kick:'تعريف',t:'شنو وظيفة ممرضة الأسنان؟',l:['تشتغل مع طبيب الأسنان داخل العيادة','مسؤولة عن تجهيز الأدوات ومساعدة الطبيب أثناء العلاج','تستقبل المرضى وتحافظ على نظافة وتعقيم الأدوات','ودورها أساسي في خدمات الأسنان بالمراكز الصحية الحكومية']},
+  kick:'مهام ممرضة الأسنان',
+  s1:{t:'قبل استقبال المرضى',l:['تفتح العيادة وتجهز كرسي الأسنان','تشغل الأجهزة وتتأكد إنها تعمل','تجهز الأدوات المعقمة','تحضر القفازات والكمامات والمواد الطبية','تتأكد من توفر الحشوات والمستلزمات']},
+  s2:{t:'أثناء استقبال المرضى',l:['تستقبل المريض وتنادي عليه حسب دوره','تجهز المريض للجلوس على كرسي الأسنان','تحط له الصدرية الواقية','تجهز أدوات العلاج المطلوبة']},
+  s3:{t:'أثناء علاج الأسنان',kick:'وهذا الجزء الأساسي من عملها',subs:[
+   {t:'إذا الطبيب يسوي حشوة',l:['تجهز مواد الحشو','تناوله الأدوات','تستخدم جهاز شفط اللعاب','تساعده أثناء العلاج']},
+   {t:'إذا الطبيب يخلع ضرس',l:['تجهز أدوات الخلع','تناوله الأدوات المطلوبة','تجهز الشاش والقطن','تساعد المريض بعد انتهاء الخلع']},
+   {t:'إذا الطبيب ينظف الأسنان',l:['تجهز أدوات التنظيف','تستخدم الشفط','تساعد الطبيب أثناء الإجراء']}]},
+  s4:{t:'بعد خروج المريض',l:['تتخلص من المواد المستخدمة بالطريقة الصحيحة','تنظف وتطهر الأسطح وكرسي الأسنان','تتعامل مع الأدوات المستعملة وفق إجراءات مكافحة العدوى','تجهز المكان للمريض التالي']},
+  s5:{t:'نهاية الدوام',l:['تنظف الأجهزة حسب التعليمات','تتأكد من ترتيب الأدوات','تتابع إجراءات التعقيم','تتأكد من إغلاق الأجهزة بالطريقة الصحيحة']},
+  outro:{big:'ممرضة الأسنان',a:'شريكة الطبيب في كل ابتسامة',b:'عناية ✦ تعقيم ✦ أمان'}},
+ en:{dir:'ltr',name:'English',digits:'0123456789',
+  ui:{next:'Next',prev:'Back',play:'▶ Play',pause:'❚❚ Pause',drag:'Drag to rotate the clinic • Pinch to zoom'},
+  intro:{kick:'Interactive introduction',big:'Dental Nurse',s:'Her role and daily tasks in the dental clinic'},
+  role:{kick:'Overview',t:'What does a dental nurse do?',l:['Works alongside the dentist inside the clinic','Prepares instruments and assists the dentist during treatment','Receives patients and keeps instruments clean and sterilized','Plays a key role in dental services at government health centers']},
+  kick:'Dental nurse tasks',
+  s1:{t:'Before receiving patients',l:['Opens the clinic and prepares the dental chair','Switches on the equipment and checks it works','Prepares the sterilized instruments','Gets gloves, masks and medical supplies ready','Makes sure fillings and supplies are available']},
+  s2:{t:'While receiving patients',l:['Welcomes the patient and calls them in turn','Helps the patient sit in the dental chair','Puts on the protective bib','Prepares the instruments needed for treatment']},
+  s3:{t:'During dental treatment',kick:'The core part of her work',subs:[
+   {t:'If the dentist is doing a filling',l:['Prepares the filling materials','Hands over the instruments','Uses the saliva suction','Assists during the treatment']},
+   {t:'If the dentist is extracting a tooth',l:['Prepares the extraction instruments','Hands over the required instruments','Prepares gauze and cotton','Helps the patient after the extraction']},
+   {t:'If the dentist is cleaning the teeth',l:['Prepares the cleaning instruments','Uses the suction','Assists the dentist during the procedure']}]},
+  s4:{t:'After the patient leaves',l:['Disposes of used materials correctly','Cleans and disinfects surfaces and the dental chair','Handles used instruments per infection-control procedures','Prepares the room for the next patient']},
+  s5:{t:'End of shift',l:['Cleans the equipment as instructed','Makes sure the instruments are organized','Follows up on sterilization procedures','Makes sure the equipment is switched off properly']},
+  outro:{big:'Dental Nurse',a:"The dentist's partner in every smile",b:'Care ✦ Sterilization ✦ Safety'}},
+ hi:{dir:'ltr',name:'हिन्दी',digits:'०१२३४५६७८९',
+  ui:{next:'आगे',prev:'पीछे',play:'▶ चलाएँ',pause:'❚❚ रोकें',drag:'क्लिनिक घुमाने के लिए खींचें • ज़ूम के लिए दो उँगलियाँ'},
+  intro:{kick:'इंटरैक्टिव परिचय',big:'डेंटल नर्स',s:'दंत क्लिनिक में उनकी भूमिका और रोज़ के काम'},
+  role:{kick:'परिचय',t:'डेंटल नर्स क्या करती है?',l:['क्लिनिक में दंत चिकित्सक के साथ काम करती है','उपकरण तैयार करती है और इलाज के दौरान डॉक्टर की मदद करती है','मरीज़ों का स्वागत करती है और उपकरणों को साफ़ व कीटाणुरहित रखती है','सरकारी स्वास्थ्य केंद्रों में दंत सेवाओं में अहम भूमिका निभाती है']},
+  kick:'डेंटल नर्स के काम',
+  s1:{t:'मरीज़ों के आने से पहले',l:['क्लिनिक खोलती है और डेंटल चेयर तैयार करती है','उपकरण चालू करती है और जाँचती है कि वे काम कर रहे हैं','कीटाणुरहित (स्टेरलाइज़्ड) उपकरण तैयार करती है','दस्ताने, मास्क और चिकित्सा सामग्री तैयार रखती है','फिलिंग और ज़रूरी सामान की उपलब्धता सुनिश्चित करती है']},
+  s2:{t:'मरीज़ों का स्वागत करते समय',l:['मरीज़ का स्वागत करती है और बारी आने पर बुलाती है','मरीज़ को डेंटल चेयर पर बैठने में मदद करती है','सुरक्षात्मक बिब (एप्रन) पहनाती है','इलाज के लिए ज़रूरी उपकरण तैयार करती है']},
+  s3:{t:'दाँतों के इलाज के दौरान',kick:'यह उसके काम का सबसे अहम हिस्सा है',subs:[
+   {t:'अगर डॉक्टर फिलिंग कर रहे हों',l:['फिलिंग की सामग्री तैयार करती है','डॉक्टर को उपकरण देती है','लार खींचने वाले सक्शन का उपयोग करती है','इलाज के दौरान मदद करती है']},
+   {t:'अगर डॉक्टर दाँत निकाल रहे हों',l:['दाँत निकालने के उपकरण तैयार करती है','ज़रूरी उपकरण डॉक्टर को देती है','गॉज़ और रुई तैयार रखती है','दाँत निकालने के बाद मरीज़ की मदद करती है']},
+   {t:'अगर डॉक्टर दाँत साफ़ कर रहे हों',l:['सफ़ाई के उपकरण तैयार करती है','सक्शन का उपयोग करती है','प्रक्रिया के दौरान डॉक्टर की मदद करती है']}]},
+  s4:{t:'मरीज़ के जाने के बाद',l:['इस्तेमाल की गई सामग्री का सही तरीके से निपटान करती है','सतहों और डेंटल चेयर को साफ़ व कीटाणुरहित करती है','इस्तेमाल किए गए उपकरणों को संक्रमण-नियंत्रण नियमों के अनुसार संभालती है','अगले मरीज़ के लिए जगह तैयार करती है']},
+  s5:{t:'ड्यूटी के अंत में',l:['निर्देशों के अनुसार उपकरण साफ़ करती है','उपकरणों को व्यवस्थित रखती है','स्टेरलाइज़ेशन प्रक्रियाओं की निगरानी करती है','उपकरणों को सही तरीके से बंद करना सुनिश्चित करती है']},
+  outro:{big:'डेंटल नर्स',a:'हर मुस्कान में डॉक्टर की साथी',b:'देखभाल ✦ स्वच्छता ✦ सुरक्षा'}},
+ fil:{dir:'ltr',name:'Filipino',digits:'0123456789',
+  ui:{next:'Susunod',prev:'Bumalik',play:'▶ I-play',pause:'❚❚ I-pause',drag:'I-drag para iikot ang klinika • I-pinch para mag-zoom'},
+  intro:{kick:'Interactive na pagpapakilala',big:'Dental Nurse',s:'Ang kanyang tungkulin at pang-araw-araw na gawain sa dental clinic'},
+  role:{kick:'Pangkalahatang-ideya',t:'Ano ang ginagawa ng dental nurse?',l:['Katuwang ng dentista sa loob ng klinika','Inihahanda ang mga instrumento at tumutulong sa dentista habang nanggagamot','Tumatanggap ng mga pasyente at pinapanatiling malinis at sterilized ang mga instrumento','May mahalagang papel sa serbisyong dental sa mga government health center']},
+  kick:'Mga gawain ng dental nurse',
+  s1:{t:'Bago tumanggap ng pasyente',l:['Binubuksan ang klinika at inihahanda ang dental chair','Binubuksan ang mga makina at sinisiguradong gumagana','Inihahanda ang mga sterilized na instrumento','Inihahanda ang gloves, mask at mga medical supply','Sinisiguradong may sapat na pampasta at mga gamit']},
+  s2:{t:'Habang tumatanggap ng pasyente',l:['Sinasalubong ang pasyente at tinatawag ayon sa pila','Tinutulungan ang pasyente na umupo sa dental chair','Isinusuot sa kanya ang protective bib','Inihahanda ang mga instrumentong kailangan sa paggamot']},
+  s3:{t:'Habang ginagamot ang ngipin',kick:'Ito ang pinakamahalagang bahagi ng kanyang trabaho',subs:[
+   {t:'Kung nagpapasta ang dentista',l:['Inihahanda ang mga materyales sa pagpapasta','Iniaabot ang mga instrumento','Ginagamit ang saliva suction','Tumutulong habang ginagamot']},
+   {t:'Kung bumubunot ng ngipin ang dentista',l:['Inihahanda ang mga gamit sa pagbunot','Iniaabot ang mga kailangang instrumento','Inihahanda ang gasa at bulak','Tinutulungan ang pasyente pagkatapos bunutan']},
+   {t:'Kung naglilinis ng ngipin ang dentista',l:['Inihahanda ang mga gamit sa paglilinis','Ginagamit ang suction','Tumutulong sa dentista habang isinasagawa ang proseso']}]},
+  s4:{t:'Pagkaalis ng pasyente',l:['Itinatapon nang tama ang mga nagamit na materyales','Nililinis at dini-disinfect ang mga surface at dental chair','Inaasikaso ang mga nagamit na instrumento ayon sa infection control','Inihahanda ang lugar para sa susunod na pasyente']},
+  s5:{t:'Pagtatapos ng duty',l:['Nililinis ang mga makina ayon sa tagubilin','Sinisiguradong maayos ang mga instrumento','Sinusubaybayan ang proseso ng sterilization','Sinisiguradong maayos na naka-off ang mga makina']},
+  outro:{big:'Dental Nurse',a:'Katuwang ng dentista sa bawat ngiti',b:'Malasakit ✦ Kalinisan ✦ Kaligtasan'}},
+ bn:{dir:'ltr',name:'বাংলা',digits:'০১২৩৪৫৬৭৮৯',
+  ui:{next:'পরবর্তী',prev:'আগের',play:'▶ চালান',pause:'❚❚ থামান',drag:'ক্লিনিক ঘোরাতে টেনে আনুন • জুম করতে দুই আঙুল'},
+  intro:{kick:'ইন্টারঅ্যাকটিভ পরিচিতি',big:'ডেন্টাল নার্স',s:'দন্ত ক্লিনিকে তাঁর ভূমিকা ও দৈনন্দিন কাজ'},
+  role:{kick:'পরিচিতি',t:'ডেন্টাল নার্স কী কাজ করেন?',l:['ক্লিনিকে দন্তচিকিৎসকের সঙ্গে কাজ করেন','যন্ত্রপাতি প্রস্তুত করেন এবং চিকিৎসার সময় ডাক্তারকে সাহায্য করেন','রোগীদের অভ্যর্থনা জানান এবং যন্ত্রপাতি পরিষ্কার ও জীবাণুমুক্ত রাখেন','সরকারি স্বাস্থ্যকেন্দ্রে দন্ত সেবায় গুরুত্বপূর্ণ ভূমিকা রাখেন']},
+  kick:'ডেন্টাল নার্সের কাজ',
+  s1:{t:'রোগী আসার আগে',l:['ক্লিনিক খোলেন এবং ডেন্টাল চেয়ার প্রস্তুত করেন','যন্ত্রগুলো চালু করে দেখেন ঠিকমতো কাজ করছে কি না','জীবাণুমুক্ত যন্ত্রপাতি প্রস্তুত করেন','গ্লাভস, মাস্ক ও চিকিৎসা সামগ্রী প্রস্তুত রাখেন','ফিলিং ও প্রয়োজনীয় সামগ্রী আছে কি না নিশ্চিত করেন']},
+  s2:{t:'রোগী গ্রহণের সময়',l:['রোগীকে অভ্যর্থনা জানান এবং সিরিয়াল অনুযায়ী ডাকেন','রোগীকে ডেন্টাল চেয়ারে বসতে সাহায্য করেন','সুরক্ষামূলক বিব পরিয়ে দেন','চিকিৎসার জন্য প্রয়োজনীয় যন্ত্রপাতি প্রস্তুত করেন']},
+  s3:{t:'দাঁতের চিকিৎসার সময়',kick:'এটাই তাঁর কাজের মূল অংশ',subs:[
+   {t:'ডাক্তার যদি ফিলিং করেন',l:['ফিলিংয়ের উপকরণ প্রস্তুত করেন','ডাক্তারের হাতে যন্ত্রপাতি দেন','লালা টানার সাকশন ব্যবহার করেন','চিকিৎসার সময় সাহায্য করেন']},
+   {t:'ডাক্তার যদি দাঁত তোলেন',l:['দাঁত তোলার যন্ত্রপাতি প্রস্তুত করেন','প্রয়োজনীয় যন্ত্রপাতি এগিয়ে দেন','গজ ও তুলা প্রস্তুত রাখেন','দাঁত তোলার পর রোগীকে সাহায্য করেন']},
+   {t:'ডাক্তার যদি দাঁত পরিষ্কার করেন',l:['পরিষ্কারের যন্ত্রপাতি প্রস্তুত করেন','সাকশন ব্যবহার করেন','প্রক্রিয়ার সময় ডাক্তারকে সাহায্য করেন']}]},
+  s4:{t:'রোগী চলে যাওয়ার পর',l:['ব্যবহৃত সামগ্রী সঠিক নিয়মে ফেলে দেন','সারফেস ও ডেন্টাল চেয়ার পরিষ্কার ও জীবাণুমুক্ত করেন','সংক্রমণ নিয়ন্ত্রণের নিয়ম মেনে ব্যবহৃত যন্ত্রপাতি সামলান','পরের রোগীর জন্য জায়গা প্রস্তুত করেন']},
+  s5:{t:'ডিউটি শেষে',l:['নির্দেশনা অনুযায়ী যন্ত্রগুলো পরিষ্কার করেন','যন্ত্রপাতি গুছিয়ে রাখা নিশ্চিত করেন','জীবাণুমুক্তকরণ প্রক্রিয়া তদারকি করেন','যন্ত্রগুলো সঠিকভাবে বন্ধ করা নিশ্চিত করেন']},
+  outro:{big:'ডেন্টাল নার্স',a:'প্রতিটি হাসিতে ডাক্তারের সঙ্গী',b:'যত্ন ✦ জীবাণুমুক্তি ✦ নিরাপত্তা'}}
+};
+const LANGS=['ar','en','hi','fil','bn'];
+const AR_NAME={ar:'العربية',en:'الإنجليزية',hi:'الهندية',fil:'الفلبينية',bn:'البنغالية'};
+
+/* scene states per step */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const STEPS=[
+ {id:'intro', cam:V(3.6,2.6,4.2), tgt:V(-0.5,0.9,-0.5), lamp:1, patient:0, tools:1, item:'mirror', nurse:[-1.15,-0.62,0.25], spin:true},
+ {id:'role',  cam:V(2.2,1.8,3.0), tgt:V(-0.6,1.0,-0.3), lamp:1, patient:1, bib:1, tools:1, item:'mirror', nurse:[-1.15,-0.62,0.25]},
+ {id:'s1', n:1, cam:V(0.9,1.9,2.6), tgt:V(-0.5,1.05,-0.2), lamp:1, patient:0, tools:'seq', item:'mirror', nurse:[-1.15,-0.62,0.25], gloves:1},
+ {id:'s2', n:2, cam:V(2.4,1.6,2.2), tgt:V(-0.4,0.95,-0.2), lamp:1, patient:1, bib:'late', tools:1, item:'clipboard', nurse:[-1.15,-0.62,0.25]},
+ {id:'s3a',n:3, sub:0, cam:V(1.0,2.0,2.3), tgt:V(-0.8,1.05,-0.2), lamp:1, patient:1, bib:1, tools:1, item:'suction', nurse:[-1.15,-0.62,0.25], mouth:1},
+ {id:'s3b',n:3, sub:1, cam:V(0.3,2.2,2.2), tgt:V(-0.9,1.05,-0.2), lamp:1, patient:1, bib:1, tools:1, item:'forceps', nurse:[-1.15,-0.62,0.25], mouth:1},
+ {id:'s3c',n:3, sub:2, cam:V(1.4,1.8,2.1), tgt:V(-0.8,1.05,-0.2), lamp:1, patient:1, bib:1, tools:1, item:'suction', nurse:[-1.15,-0.62,0.25], mouth:1},
+ {id:'s4', n:4, cam:V(2.4,2.2,2.6), tgt:V(0.0,0.7,-0.2), lamp:1, patient:0, tools:0, item:'spray', nurse:[0.05,-0.72,0.0], clean:1},
+ {id:'s5', n:5, cam:V(0.3,1.9,1.6), tgt:V(-2.2,1.1,-1.9), lamp:0, patient:0, tools:1, item:'none', nurse:[-1.6,-1.55,-0.5], autoclave:1, dim:1},
+ {id:'outro', cam:V(3.4,2.3,3.8), tgt:V(-0.5,0.9,-0.4), lamp:1, patient:1, bib:1, tools:1, item:'mirror', nurse:[-1.15,-0.62,0.25], spin:true},
+];
+const STEP_MS=[7000,10000,10000,9000,8000,8000,7000,9000,9000,8000];
+
+/* ======================= 3D SCENE ======================= */
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#cfe7e6'); scene.fog=new THREE.Fog('#cfe7e6',9,18);
+const camera=new THREE.PerspectiveCamera(42,1,0.05,60);
+const controls=new OrbitControls(camera,canvas); controls.enableDamping=true; controls.dampingFactor=.08;
+controls.minDistance=1.2; controls.maxDistance=8; controls.maxPolarAngle=Math.PI*0.49; controls.enablePan=false;
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.55,metalness:o.m??0,emissive:o.e??0x000000,emissiveIntensity:o.ei??1,transparent:o.t??false,opacity:o.o??1,side:o.side??THREE.FrontSide});
+const mat={wall:M('#e8f5f4',{r:.95}),wall2:M('#dcefee',{r:.95}),stripe:M('#8fcfcc'),white:M('#fbfdfd',{r:.4}),steel:M('#c5d0d6',{r:.25,m:.7}),dark:M('#24404a',{r:.4}),
+ seat:M('#14a3a6',{r:.35}),seatD:M('#0d7f84',{r:.4}),scrub:M('#1aa8a2',{r:.7}),pants:M('#0f7b78',{r:.7}),skin:M('#e0ac86',{r:.6}),skin2:M('#c98f66',{r:.6}),
+ hijab:M('#f4f2fb',{r:.8}),mask:M('#bfe6f7',{r:.8}),glove:M('#9fd8f2',{r:.5}),black:M('#1f1a18',{r:.5}),shirt:M('#3b5b8c',{r:.7}),pantsP:M('#2c3e5c',{r:.7}),
+ bib:M('#8fd3f0',{r:.6}),gold:M('#d9b56a',{r:.35,m:.5}),cabinet:M('#ffffff',{r:.5}),counter:M('#dfeaea',{r:.3})};
+function mesh(g,m,x=0,y=0,z=0,par=scene){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o}
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d), cyl=(a,b,h,s=24)=>new THREE.CylinderGeometry(a,b,h,s), sph=(r,s=24)=>new THREE.SphereGeometry(r,s,s), cap=(r,l)=>new THREE.CapsuleGeometry(r,l,8,16);
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+
+/* lights */
+const hemi=new THREE.HemisphereLight('#ffffff','#9cc3c2',1.15); scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff7ea',1.6); sun.position.set(-3,6,4); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5}); sun.shadow.bias=-0.0004; scene.add(sun);
+const fill=new THREE.PointLight('#bff3ff',6,8); fill.position.set(2,2.5,2); scene.add(fill);
+
+/* room */
+const floorTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#d5e6e5';g.fillRect(0,0,w,h);g.strokeStyle='#bcd3d3';g.lineWidth=4;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*128,0);g.lineTo(i*128,h);g.stroke();g.beginPath();g.moveTo(0,i*128);g.lineTo(w,i*128);g.stroke();}});
+floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping; floorTex.repeat.set(4,4);
+const floor=mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshStandardMaterial({map:floorTex,roughness:.35,metalness:.05}),-0.5,0,-0.5); floor.rotation.x=-Math.PI/2; floor.castShadow=false;
+const back=mesh(new THREE.PlaneGeometry(9,3.2),mat.wall,-0.5,1.6,-2.6); back.castShadow=false;
+const left=mesh(new THREE.PlaneGeometry(9,3.2),mat.wall2,-3.6,1.6,-0.5); left.rotation.y=Math.PI/2; left.castShadow=false;
+mesh(box(9,0.12,0.02),mat.stripe,-0.5,1.0,-2.59); const st2=mesh(box(9,0.12,0.02),mat.stripe,-3.59,1.0,-0.5); st2.rotation.y=Math.PI/2;
+mesh(box(9,0.12,0.03),mat.white,-0.5,0.06,-2.58); const sk=mesh(box(9,0.12,0.03),mat.white,-3.58,0.06,-0.5); sk.rotation.y=Math.PI/2;
+/* window on left wall */
+const skyTex=canvasTex(512,360,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#6cc6ee');gr.addColorStop(.7,'#d8f3ff');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ g.fillStyle='#fff';[[110,90,46],[150,80,34],[360,130,40],[395,120,28]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+ g.fillStyle='#e9d6a8';g.fillRect(0,h*.72,w,h*.28);g.fillStyle='#8fd09c';g.beginPath();g.moveTo(0,h*.78);g.quadraticCurveTo(w*.3,h*.62,w*.6,h*.76);g.quadraticCurveTo(w*.8,h*.84,w,h*.74);g.lineTo(w,h);g.lineTo(0,h);g.fill();
+ g.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<6;i++)g.fillRect(0,i*18,w,9);});
+const win=new THREE.Group(); win.position.set(-3.57,1.75,-0.9); win.rotation.y=Math.PI/2; scene.add(win);
+mesh(box(1.9,1.3,0.06),mat.white,0,0,0,win); const glass=mesh(new THREE.PlaneGeometry(1.75,1.15),new THREE.MeshBasicMaterial({map:skyTex}),0,0,0.035,win); glass.castShadow=false;
+mesh(box(0.05,1.15,0.04),mat.white,0,0,0.05,win); mesh(box(2.0,0.06,0.18),mat.white,0,-0.66,0.08,win);
+/* poster + clock on back wall */
+const posterTex=canvasTex(300,380,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.strokeStyle='#9fd4d2';g.lineWidth=12;g.strokeRect(6,6,w-12,h-12);
+ g.strokeStyle='#14938f';g.lineWidth=10;g.lineJoin='round';g.fillStyle='#e6f7f7';g.beginPath();g.moveTo(90,110);g.bezierCurveTo(90,60,140,55,150,85);g.bezierCurveTo(160,55,210,60,210,110);g.bezierCurveTo(210,150,196,170,192,230);g.bezierCurveTo(188,270,172,272,168,232);g.bezierCurveTo(164,200,136,200,132,232);g.bezierCurveTo(128,272,112,270,108,230);g.bezierCurveTo(104,170,90,150,90,110);g.fill();g.stroke();
+ g.fillStyle='#9fd4d2';g.fillRect(70,300,160,14);g.fillStyle='#cfe9e7';g.fillRect(95,330,110,14);});
+mesh(new THREE.PlaneGeometry(0.55,0.7),new THREE.MeshStandardMaterial({map:posterTex,roughness:.8}),0.4,1.95,-2.585).castShadow=false;
+const clock=new THREE.Group(); clock.position.set(-0.75,2.35,-2.57); scene.add(clock);
+const cf=mesh(cyl(0.2,0.2,0.04,40),mat.white,0,0,0,clock); cf.rotation.x=Math.PI/2; const cr=mesh(new THREE.TorusGeometry(0.2,0.025,10,40),mat.seat,0,0,0.02,clock);
+const hh=new THREE.Group(),mh=new THREE.Group(); clock.add(hh,mh); hh.position.z=mh.position.z=0.03;
+mesh(box(0.022,0.1,0.01),mat.dark,0,0.05,0,hh); mesh(box(0.014,0.15,0.01),mat.dark,0,0.075,0,mh);
+/* cabinet + counter + autoclave + gloves */
+const cab=new THREE.Group(); cab.position.set(-2.35,0,-2.25); scene.add(cab);
+mesh(box(2.2,0.88,0.62),mat.cabinet,0,0.44,0,cab); mesh(box(2.28,0.05,0.68),mat.counter,0,0.905,0,cab);
+for(let i=0;i<3;i++){mesh(box(0.66,0.74,0.01),mat.white,-0.72+i*0.72,0.45,0.316,cab);mesh(box(0.16,0.025,0.025),mat.steel,-0.72+i*0.72,0.72,0.33,cab);}
+mesh(box(2.2,0.6,0.35),mat.cabinet,0,2.1,-0.12,cab); for(let i=0;i<3;i++){mesh(box(0.7,0.56,0.01),mat.white,-0.72+i*0.72,2.1,0.06,cab);}
+const ac=new THREE.Group(); ac.position.set(0.55,0.93,0.02); cab.add(ac);
+mesh(box(0.5,0.32,0.4),M('#e7eef2',{r:.3}),0,0.16,0,ac); const door=mesh(cyl(0.11,0.11,0.02,32),M('#cfd9df',{r:.2,m:.4}),-0.08,0.16,0.205,ac); door.rotation.x=Math.PI/2;
+mesh(box(0.12,0.05,0.01),mat.dark,0.15,0.22,0.205,ac); const led=mesh(box(0.1,0.03,0.012),M('#3b5a63',{e:'#000'}),0.15,0.22,0.208,ac);
+const gloves=new THREE.Group(); gloves.position.set(-0.6,0.93,0.05); cab.add(gloves); mesh(box(0.34,0.14,0.18),M('#7fc8ea'),0,0.07,0,gloves); mesh(box(0.14,0.01,0.06),M('#ffffff'),0,0.145,0,gloves);
+const masks=new THREE.Group(); masks.position.set(-0.15,0.93,0.05); cab.add(masks); mesh(box(0.3,0.12,0.18),M('#c9b8f0'),0,0.06,0,masks);
+
+/* dental chair */
+const chair=new THREE.Group(); scene.add(chair);
+mesh(cyl(0.62,0.66,0.05,40),mat.steel,0.1,0.025,0,chair); mesh(cyl(0.16,0.22,0.5,28),M('#e3eaec',{r:.3}),0.1,0.3,0,chair);
+mesh(box(0.72,0.13,0.62),mat.seat,0.15,0.58,0,chair);
+const br=mesh(box(0.82,0.13,0.6),mat.seat,-0.52,0.74,0,chair); br.rotation.z=-0.42;
+const hr=mesh(box(0.3,0.11,0.34),mat.seatD,-1.03,0.96,0,chair); hr.rotation.z=-0.25;
+const lr=mesh(box(0.72,0.12,0.56),mat.seat,0.82,0.47,0,chair); lr.rotation.z=-0.33;
+mesh(box(0.5,0.05,0.08),mat.seatD,0.05,0.78,0.36,chair); mesh(box(0.5,0.05,0.08),mat.seatD,0.05,0.78,-0.36,chair);
+mesh(box(0.06,0.18,0.06),mat.steel,0.05,0.68,0.36,chair); mesh(box(0.06,0.18,0.06),mat.steel,0.05,0.68,-0.36,chair);
+/* spittoon unit */
+mesh(cyl(0.05,0.05,0.9,16),mat.steel,-0.15,0.45,-0.62); const bowl=mesh(cyl(0.14,0.08,0.1,24),mat.white,-0.15,0.95,-0.62);
+
+/* lamp */
+const lampG=new THREE.Group(); scene.add(lampG);
+mesh(cyl(0.12,0.12,0.06),mat.white,-0.2,3.15,-0.9,lampG);
+function rod(a,b,r,m){const d=new THREE.Vector3().subVectors(b,a);const o=mesh(cyl(r,r,d.length(),12),m,0,0,0,lampG);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());return o}
+rod(V(-0.2,3.15,-0.9),V(-0.2,2.55,-0.9),0.035,mat.white); rod(V(-0.2,2.55,-0.9),V(-0.75,2.25,-0.2),0.03,mat.white); rod(V(-0.75,2.25,-0.2),V(-0.95,2.05,0.05),0.025,mat.steel);
+const lampHead=new THREE.Group(); lampHead.position.set(-0.98,2.0,0.05); lampG.add(lampHead); lampHead.rotation.z=0.15;
+mesh(new THREE.SphereGeometry(0.2,32,16,0,Math.PI*2,0,Math.PI/2.4),M('#eef4f6',{r:.3,side:THREE.DoubleSide}),0,0,0,lampHead).rotation.x=Math.PI;
+const bulb=mesh(cyl(0.15,0.15,0.02,32),M('#fff6c8',{e:'#fff1a8',ei:1}),0,-0.07,0,lampHead);
+const spot=new THREE.SpotLight('#fff6d8',30,4,0.42,0.5,1.4); spot.position.set(-0.98,1.95,0.05); spot.castShadow=true; spot.shadow.mapSize.set(1024,1024);
+spot.target.position.set(-0.95,1.0,0); scene.add(spot,spot.target);
+const beam=mesh(new THREE.ConeGeometry(0.5,1.0,32,1,true),new THREE.MeshBasicMaterial({color:'#fff8d0',transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide}),-0.97,1.47,0.03); beam.castShadow=false;
+
+/* monitor */
+const xrayTex=canvasTex(320,200,(g,w,h)=>{g.fillStyle='#0d2730';g.fillRect(0,0,w,h);g.strokeStyle='#bfefff';g.lineWidth=5;g.lineJoin='round';
+ const tooth=(x)=>{g.beginPath();g.moveTo(x,70);g.bezierCurveTo(x,40,x+30,40,x+35,58);g.bezierCurveTo(x+40,40,x+70,40,x+70,70);g.bezierCurveTo(x+70,100,x+62,110,x+60,160);g.lineTo(x+50,160);g.lineTo(x+42,118);g.lineTo(x+28,118);g.lineTo(x+20,160);g.lineTo(x+10,160);g.bezierCurveTo(x+8,110,x,100,x,70);g.stroke()};
+ tooth(40);tooth(140);g.fillStyle='#5ff0c8';g.fillRect(240,40,50,8);g.fillRect(240,60,34,8);g.fillRect(240,80,44,8);});
+const mon=new THREE.Group(); mon.position.set(0.75,0,-0.95); scene.add(mon);
+mesh(cyl(0.035,0.035,1.6,12),mat.steel,0,0.8,0,mon); mesh(cyl(0.25,0.25,0.04,24),mat.steel,0,0.02,0,mon);
+mesh(box(0.66,0.42,0.05),mat.dark,0,1.75,0.05,mon); const scr=mesh(new THREE.PlaneGeometry(0.6,0.36),new THREE.MeshBasicMaterial({map:xrayTex}),0,1.75,0.077,mon); scr.castShadow=false; mon.rotation.y=-0.35;
+
+/* tray with tools */
+const tray=new THREE.Group(); tray.position.set(-0.25,0,0.85); scene.add(tray);
+mesh(cyl(0.03,0.03,1.2,12),mat.steel,0.25,0.6,0,tray); mesh(cyl(0.22,0.22,0.04,24),mat.steel,0.25,0.02,0,tray);
+mesh(box(0.6,0.03,0.36),M('#e9eff2',{r:.25,m:.3}),0,1.22,0,tray); mesh(box(0.3,0.03,0.05),mat.steel,0.2,1.21,0,tray);
+const tools=[];
+function tool(build,x,z){const g=new THREE.Group();g.position.set(x,1.25,z);tray.add(g);build(g);tools.push(g);return g}
+tool(g=>{const h=mesh(cyl(0.008,0.008,0.18,8),mat.steel,0,0.01,0,g);h.rotation.z=Math.PI/2;const d=mesh(cyl(0.022,0.022,0.006,20),M('#e9f6ff',{r:.05,m:.8}),0.1,0.012,0,g);},-0.17,-0.1);
+tool(g=>{const h=mesh(cyl(0.007,0.007,0.2,8),mat.steel,0,0.01,0,g);h.rotation.z=Math.PI/2;},-0.15,0.0);
+tool(g=>{const h=mesh(cyl(0.018,0.018,0.16,12),M('#5cc6d0'),0,0.02,0,g);h.rotation.z=Math.PI/2;mesh(cyl(0.004,0.004,0.05,6),mat.steel,0.1,0.02,0,g).rotation.z=Math.PI/2;},0.05,-0.1);
+tool(g=>{const h=mesh(cyl(0.02,0.016,0.14,12),M('#ffffff',{r:.3}),0,0.02,0,g);h.rotation.z=Math.PI/2;mesh(cyl(0.012,0.012,0.04,8),mat.steel,0.09,0.03,0,g);},0.08,0.04);
+tool(g=>{mesh(sph(0.03,12),M('#ffffff',{r:.9}),0,0.025,0,g);mesh(sph(0.026,12),M('#ffffff',{r:.9}),0.05,0.022,0.02,g);},0.2,0.1);
+tool(g=>{mesh(cyl(0.035,0.035,0.05,16),M('#f3d58f',{r:.4}),0,0.025,0,g);},0.22,-0.09);
+
+/* nurse */
+const nurse=new THREE.Group(); scene.add(nurse);
+const nb=new THREE.Group(); nurse.add(nb);
+[-1,1].forEach(s=>{mesh(cyl(0.075,0.07,0.8,16),mat.pants,s*0.09,0.42,0,nb);mesh(box(0.12,0.07,0.24),mat.white,s*0.09,0.035,0.04,nb);});
+const torso=mesh(cyl(0.19,0.24,0.66,28),mat.scrub,0,1.1,0,nb);
+mesh(cyl(0.245,0.24,0.06,28),mat.scrub,0,0.79,0,nb);
+const vneck=mesh(new THREE.ConeGeometry(0.06,0.1,3),M('#e3f3f1'),0,1.36,0.17,nb); vneck.rotation.x=Math.PI; vneck.rotation.y=Math.PI;
+mesh(box(0.08,0.05,0.01),mat.white,0.1,1.2,0.205,nb); mesh(new THREE.TorusGeometry(0.06,0.008,8,20,Math.PI),mat.dark,-0.07,1.22,0.19,nb).rotation.z=Math.PI;
+const drape=mesh(cyl(0.12,0.25,0.26,28),mat.hijab,0,1.44,0,nb);
+const head=new THREE.Group(); head.position.set(0,1.6,0); nb.add(head);
+const hj=mesh(sph(0.145,32),mat.hijab,0,0,-0.01,head); hj.scale.set(1,1.12,1);
+const face=mesh(sph(0.105,32),mat.skin,0,-0.01,0.055,head); face.scale.set(0.95,1.08,0.8);
+const maskM=mesh(new THREE.SphereGeometry(0.108,32,16,Math.PI/2-1.15,2.3,Math.PI*0.54,Math.PI*0.34),mat.mask,0,-0.01,0.057,head); maskM.scale.set(0.97,1.08,0.84);
+const eyes=new THREE.Group(); head.add(eyes); [-1,1].forEach(s=>{mesh(sph(0.014,12),mat.black,s*0.035,0.015,0.14,eyes);mesh(box(0.035,0.007,0.01),M('#5a3a2a'),s*0.035,0.045,0.137,eyes)});
+const cap2=mesh(new THREE.TorusGeometry(0.105,0.02,10,40,Math.PI),mat.hijab,0,0.0,0.06,head); cap2.scale.set(0.98,1.1,1);
+function arm(side){const sh=new THREE.Group();sh.position.set(side*0.235,1.36,0);nb.add(sh);
+ mesh(sph(0.068,16),mat.scrub,0,0,0,sh);mesh(cap(0.058,0.22),mat.scrub,0,-0.16,0,sh);
+ const el=new THREE.Group();el.position.y=-0.32;sh.add(el);mesh(cap(0.048,0.22),mat.skin,0,-0.13,0,el);
+ const hand=new THREE.Group();hand.position.y=-0.29;el.add(hand);mesh(sph(0.052,14),mat.glove,0,0,0,hand);return {sh,el,hand}}
+const armR=arm(1), armL=arm(-1);
+/* held items */
+const items={};
+const mkItem=(name,fn)=>{const g=new THREE.Group();fn(g);g.visible=false;armR.hand.add(g);items[name]=g;return g};
+mkItem('mirror',g=>{mesh(cyl(0.008,0.008,0.2,8),mat.steel,0,-0.08,0.02,g);mesh(cyl(0.025,0.025,0.006,20),M('#e9f6ff',{r:.05,m:.8}),0,-0.19,0.03,g).rotation.x=0.6;});
+mkItem('forceps',g=>{[-1,1].forEach(s=>{const p=mesh(box(0.012,0.2,0.01),mat.steel,s*0.012,-0.09,0.02,g);p.rotation.z=s*0.08;});});
+mkItem('suction',g=>{mesh(cyl(0.018,0.018,0.18,12),mat.white,0,-0.08,0.02,g);mesh(cyl(0.012,0.012,0.06,8),M('#5cc6d0'),0,-0.2,0.02,g);
+ const curve=new THREE.CatmullRomCurve3([V(0,0.02,0.02),V(-0.05,0.15,-0.1),V(-0.1,0.0,-0.35),V(-0.05,-0.5,-0.4)]);mesh(new THREE.TubeGeometry(curve,30,0.012,8),mat.steel,0,0,0,g);});
+mkItem('clipboard',g=>{const b=mesh(box(0.2,0.27,0.015),M('#c98b52'),0,-0.08,0.05,g);b.rotation.x=-1.0;const p=mesh(box(0.17,0.22,0.004),mat.white,0,-0.07,0.062,g);p.rotation.x=-1.0;});
+mkItem('spray',g=>{mesh(cyl(0.045,0.045,0.18,16),M('#6fd0d6',{r:.3}),0,-0.06,0.03,g);mesh(box(0.05,0.06,0.07),mat.white,0,0.06,0.04,g);});
+items.none=new THREE.Group(); armR.hand.add(items.none);
+
+/* patient */
+const patient=new THREE.Group(); scene.add(patient);
+const pt=mesh(cap(0.17,0.42),mat.shirt,-0.47,0.94,0,patient); pt.rotation.z=Math.PI/2-0.42;
+[-1,1].forEach(s=>{const lg=mesh(cap(0.075,0.7),mat.pantsP,0.55,0.7,s*0.1,patient);lg.rotation.z=Math.PI/2-0.12;mesh(box(0.1,0.16,0.1),mat.black,0.98,0.72,s*0.1,patient);
+ const a=mesh(cap(0.055,0.34),mat.shirt,-0.25,0.92,s*0.25,patient);a.rotation.z=Math.PI/2-0.1;});
+const ph=new THREE.Group(); ph.position.set(-0.97,1.13,0); patient.add(ph);
+mesh(sph(0.115,28),mat.skin2,0,0,0,ph); const hair=mesh(new THREE.SphereGeometry(0.12,28,16,0,Math.PI*2,0,Math.PI/2),mat.black,-0.02,0.01,0,ph); hair.rotation.z=0.9;
+const mouth=mesh(sph(0.022,12),M('#7a3b2b'),0.06,0.08,0,ph); mouth.scale.set(1,0.5,1.3);
+const bib=mesh(box(0.34,0.015,0.3),mat.bib,-0.66,1.1,0,patient); bib.rotation.z=-0.42; bib.castShadow=false;
+
+/* sparkles */
+const starTex=canvasTex(64,64,(g)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,250,220,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.beginPath();g.moveTo(32,0);g.lineTo(38,26);g.lineTo(64,32);g.lineTo(38,38);g.lineTo(32,64);g.lineTo(26,38);g.lineTo(0,32);g.lineTo(26,26);g.closePath();g.fill();});
+const sparks=[]; for(let i=0;i<16;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex,transparent:true,depthWrite:false,opacity:0}));s.position.set(-0.9+Math.random()*1.9,0.6+Math.random()*0.6,-0.35+Math.random()*0.7);s.userData.ph=Math.random()*6;scene.add(s);sparks.push(s);}
+
+/* ======================= STATE & ANIMATION ======================= */
+let lang='ar', step=0, playing=true, stepStart=performance.now(), camTween=null;
+const S={lamp:1,patient:0,bib:0,clean:0,dim:0,ac:0};
+const nurseTgt=new THREE.Vector3(-1.15,0,-0.62); let nurseRot=0.25, nurseWalk=0;
+nurse.position.copy(nurseTgt); nurse.rotation.y=nurseRot;
+
+function setStep(i,user){
+ step=(i+STEPS.length)%STEPS.length; stepStart=performance.now();
+ const st=STEPS[step];
+ camTween={from:camera.position.clone(),fromT:controls.target.clone(),to:st.cam,toT:st.tgt,t0:performance.now(),d:1800};
+ nurseTgt.set(st.nurse[0],0,st.nurse[1]); nurseRot=st.nurse[2];
+ Object.values(items).forEach(g=>g.visible=false); (items[st.item]||items.none).visible=true;
+ render(); if(user) restartBar();
+}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,k)=>a+(b-a)*k;
+let last=performance.now();
+function frame(now){
+ const dt=Math.min(0.05,(now-last)/1000); last=now; const t=now/1000; const st=STEPS[step]; const el=(now-stepStart)/1000;
+ // camera
+ if(camTween){const k=Math.min(1,(now-camTween.t0)/camTween.d),e=ease(k);camera.position.lerpVectors(camTween.from,camTween.to,e);controls.target.lerpVectors(camTween.fromT,camTween.toT,e);if(k>=1)camTween=null;controls.enabled=!camTween;}
+ controls.autoRotate=!!st.spin && !camTween; controls.autoRotateSpeed=0.6; controls.update();
+ // targets
+ const k=1-Math.pow(0.02,dt);
+ S.lamp=lerp(S.lamp,st.lamp,k*1.5); S.patient=lerp(S.patient,st.patient?1:0,k);
+ const bibOn=st.bib==='late'?(el>3.5?1:0):(st.bib?1:0); S.bib=lerp(S.bib,bibOn,k*1.5);
+ S.clean=lerp(S.clean,st.clean?1:0,k); S.dim=lerp(S.dim,st.dim?1:0,k*0.6); S.ac=st.autoclave?1:0;
+ spot.intensity=30*S.lamp; bulb.material.emissiveIntensity=0.1+1.2*S.lamp; beam.material.opacity=0.13*S.lamp;
+ hemi.intensity=1.15-0.45*S.dim; sun.intensity=1.6-0.7*S.dim; renderer.toneMappingExposure=1.05-0.2*S.dim;
+ patient.visible=S.patient>0.02; patient.position.z=(1-S.patient)*1.6; patient.position.y=(1-S.patient)*0.0;
+ patient.traverse(o=>{if(o.isMesh&&o!==bib){o.material.transparent=S.patient<.98;o.material.opacity=S.patient}});
+ bib.visible=S.bib>0.03; bib.scale.setScalar(Math.max(0.01,S.bib));
+ mouth.scale.y=st.mouth?0.5+0.6*Math.abs(Math.sin(t*3)):0.5;
+ // tools
+ tools.forEach((g,i)=>{let on=st.tools===1?1:st.tools==='seq'?(el>0.8+i*0.55?1:0):0;g.userData.s=lerp(g.userData.s??1,on,k*2);const s=Math.max(0.001,g.userData.s);g.scale.setScalar(s);g.position.y=1.25+(1-s)*0.25;});
+ const gl=st.gloves?(el>3.0?1:0.0):1; gloves.userData.s=lerp(gloves.userData.s??1,st.gloves?gl:1,k*2); gloves.scale.setScalar(Math.max(.001,gloves.userData.s)); masks.scale.copy(gloves.scale);
+ led.material.color.set(S.ac?((Math.floor(t*2)%2)?'#4cff9a':'#1d6b47'):'#3b5a63'); led.material.emissive.set(S.ac?'#2cff8a':'#000'); led.material.emissiveIntensity=S.ac?((Math.floor(t*2)%2)?1.2:0.2):0;
+ // nurse walk
+ const d=nurseTgt.clone().sub(nurse.position); d.y=0; const dist=d.length();
+ if(dist>0.02){const sp=Math.min(dist,dt*0.9);nurse.position.addScaledVector(d.normalize(),sp);nurseWalk+=dt*9;const face=Math.atan2(d.x,d.z);nurse.rotation.y=lerpAng(nurse.rotation.y,face,k*3);}
+ else{nurseWalk=lerp(nurseWalk,Math.round(nurseWalk/Math.PI)*Math.PI,k);nurse.rotation.y=lerpAng(nurse.rotation.y,nurseRot,k*2);}
+ const walking=dist>0.02; nb.position.y=walking?Math.abs(Math.sin(nurseWalk))*0.03:Math.sin(t*1.6)*0.004;
+ // arms
+ const work=!walking && st.item!=='none';
+ let shX=work?-1.05:Math.sin(nurseWalk)*0.4, elX=work?-0.55:-0.15, shZ=work?0.12:0.05;
+ if(st.item==='spray'&&work){shX=-0.9+Math.sin(t*5)*0.25;elX=-0.4;shZ=0.35+Math.sin(t*5)*0.15;}
+ if(st.item==='clipboard'&&work){shX=-0.55;elX=-1.2;shZ=0.05;}
+ if(work&&st.item!=='spray'&&st.item!=='clipboard'){shX+=Math.sin(t*2.2)*0.05;}
+ armR.sh.rotation.x=lerp(armR.sh.rotation.x,shX,k*3); armR.el.rotation.x=lerp(armR.el.rotation.x,elX,k*3); armR.sh.rotation.z=lerp(armR.sh.rotation.z,shZ,k*3);
+ armL.sh.rotation.x=lerp(armL.sh.rotation.x,walking?-Math.sin(nurseWalk)*0.4:(st.id==='s5'?-0.9:-0.15),k*3); armL.el.rotation.x=lerp(armL.el.rotation.x,st.id==='s5'&&!walking?-0.6:-0.12,k*3); armL.sh.rotation.z=-0.06;
+ head.rotation.y=Math.sin(t*0.7)*0.12; eyes.scale.y=(t%4<0.12)?0.15:1;
+ // clock + sparkles
+ mh.rotation.z=-t*0.5; hh.rotation.z=-t*0.04;
+ sparks.forEach(s=>{s.material.opacity=S.clean*(0.5+0.5*Math.sin(t*4+s.userData.ph));const sc=0.06+0.05*Math.sin(t*3+s.userData.ph);s.scale.set(sc,sc,sc);});
+ // autoplay
+ const dur=STEP_MS[step]; const p=Math.min(1,(now-stepStart)/dur); bar.style.width=(playing?p*100:0)+'%';
+ if(playing&&p>=1) setStep(step+1);
+ renderer.render(scene,camera); requestAnimationFrame(frame);
+}
+function lerpAng(a,b,k){let d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*k}
+
+/* ======================= UI ======================= */
+const $=id=>document.getElementById(id), bar=$('bar'), content=$('content');
+const CK='<span class="ck"><svg width="16" height="16" viewBox="0 0 26 26"><path d="M5 13.5l5 5L21 7.5" stroke="#06283d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const num=n=>String(n).split('').map(c=>T[lang].digits[+c]).join('');
+const list=(arr,delay=0.35)=>arr.map((x,i)=>`<div class="item" style="animation-delay:${0.25+i*delay}s">${CK}<span>${x}</span></div>`).join('');
+function render(){
+ const L=T[lang], st=STEPS[step]; let h='';
+ if(st.id==='intro') h=`<div class="hero fadein"><div class="kick">${L.intro.kick}</div><div class="big">${L.intro.big}</div><div class="en">DENTAL NURSE</div><div class="line"></div><div class="s">${L.intro.s}</div></div>`;
+ else if(st.id==='outro') h=`<div class="hero fadein"><div class="big">${L.outro.big}</div><div class="s" style="color:#f3d58f;font-size:1.2em">${L.outro.a}</div><div class="line"></div><div class="s">${L.outro.b}</div></div>`;
+ else if(st.id==='role') h=`<div class="hdr fadein"><div><div class="kick">${L.role.kick}</div><div class="ttl">${L.role.t}</div></div></div>${list(L.role.l,0.5)}`;
+ else if(st.sub!==undefined){const S3=L.s3,sb=S3.subs[st.sub];h=`<div class="hdr fadein"><div class="num">${num(3)}</div><div><div class="kick">${S3.kick}</div><div class="ttl">${S3.t}</div></div></div><div class="sub fadein">${sb.t}</div>${list(sb.l)}`;}
+ else {const s=L['s'+st.n];h=`<div class="hdr fadein"><div class="num">${num(st.n)}</div><div><div class="kick">${L.kick}</div><div class="ttl">${s.t}</div></div></div>${list(s.l)}`;}
+ content.innerHTML=h;
+ [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===step));
+}
+function setLang(l){
+ lang=l; const L=T[l]; document.documentElement.lang=l==='fil'?'fil':l; document.documentElement.dir=L.dir; $('panel').dir=L.dir;
+ $('langs').querySelectorAll('.lmenu button').forEach(b=>b.classList.toggle('on',b.dataset.l===l)); $('lcur').textContent=AR_NAME[l];
+ $('prev').innerHTML=(L.dir==='rtl'?'›':'‹')+'<span class="lbl"> '+L.ui.prev+'</span>'; $('next').innerHTML='<span class="lbl">'+L.ui.next+' </span>'+(L.dir==='rtl'?'‹':'›');
+ $('play').textContent=playing?L.ui.pause:L.ui.play; $('hint').textContent=L.ui.drag; render();
+}
+function restartBar(){stepStart=performance.now()}
+$('langs').innerHTML=`<button class="lbtn" id="lbtn"><span class="gl">🌐</span><span>الترجمة: <b id="lcur"></b></span><span class="ar">▾</span></button>
+<div class="lmenu"><div class="lt">اختر لغة العرض</div>${LANGS.map(l=>`<button data-l="${l}"><span>${AR_NAME[l]}</span><span class="nat">${l==='ar'?'':T[l].name}</span></button>`).join('')}</div>`;
+$('lbtn').onclick=e=>{e.stopPropagation();$('langs').classList.toggle('open')};
+$('langs').querySelector('.lmenu').onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);restartBar();$('langs').classList.remove('open');}};
+document.addEventListener('click',e=>{if(!e.target.closest('#langs'))$('langs').classList.remove('open')});
+$('dots').innerHTML=STEPS.map((_,i)=>`<i data-i="${i}"></i>`).join('');
+$('dots').onclick=e=>{const d=e.target.closest('i');if(d)setStep(+d.dataset.i,true)};
+$('next').onclick=()=>setStep(step+1,true); $('prev').onclick=()=>setStep(step-1,true);
+$('play').onclick=()=>{playing=!playing;restartBar();setLang(lang)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')setStep(step+(T[lang].dir==='rtl'?-1:1),true);if(e.key==='ArrowLeft')setStep(step+(T[lang].dir==='rtl'?1:-1),true);if(e.key===' ')$('play').click();});
+canvas.addEventListener('pointerdown',()=>{$('hint').style.opacity=0});
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const portrait=h>w||w<820; camera.fov=portrait?62:42; camera.setViewOffset(w,h,portrait?0:(T[lang].dir&&0)+w*0.16,portrait?h*0.2:0,w,h); camera.updateProjectionMatrix();}
+addEventListener('resize',resize); resize();
+camera.position.copy(STEPS[0].cam).multiplyScalar(1.6); controls.target.copy(STEPS[0].tgt);
+setLang('ar'); setStep(0);
+document.fonts.ready.then(()=>{const ld=$('loading');ld.style.opacity=0;setTimeout(()=>ld.remove(),900)});
+setTimeout(()=>{const ld=$('loading');if(ld){ld.style.opacity=0;setTimeout(()=>ld.remove(),900)}},2500);
+requestAnimationFrame(frame);
+window.__dbg={setStep,setLang};
+</script>
+</body>
+</html>
